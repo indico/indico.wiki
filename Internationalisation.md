@@ -20,7 +20,7 @@ Fetchez la vache
 
 (imagining that we had a previously loaded a [Franglais](https://en.wikipedia.org/wiki/Franglais) dictionary, of course)
 
-A dictionary is just a map that associates an "original string" with a "translated string". Every language will have its own dictionary, that is application dependent and has to be loaded beforehand (we will see more below). 
+A dictionary is just a map that associates an "original string" with a "translated string". Every language will have its own dictionary, that is application dependent and has to be loaded beforehand (we will see more below).
 
 Anyone who has done (web) interface programming before can immediately sport some tricky use cases. For example:
 
@@ -62,7 +62,7 @@ print ungettext("Fetch {} cow", "Fetch {} cows", number).format(number)
 You might be asking why we do not simply do:
 
 ```python
-print "{0} {1} {2}".format(_("Fetch"), number, ungettext("cow", "cows", number)) 
+print "{0} {1} {2}".format(_("Fetch"), number, ungettext("cow", "cows", number))
 ```
 
 The answer is: once again, we should *never* make any assumptions about the order of words in a sentence. That's why it's better to spend some more characters and translate the whole sentence - like this, translators won't see themselves limited by the assumptions you've done in your code.
@@ -158,7 +158,7 @@ More information can be found at [Babel's docs on Date Formatting](http://babel.
 
 ### Days/Months
 
-A special case of date/time translation is the translation of names of week days or months. 
+A special case of date/time translation is the translation of names of week days or months.
 In the past, strings like "Mon", "Tue", ... and "Jan", "Feb", ... were translated strings in PO files.
 Obviously, it's better to [use a built-in function](http://babel.edgewall.org/wiki/Documentation/display.html), rather than requesting all translations from human translators.
 
@@ -202,13 +202,13 @@ rather than added automatically
 print _('Error: <font color="red">%s!</font>') % _('Cannot execute')  # WRONG!
 ```
 
-Explanation: 
-In this example the spanish equivalent would use the form 
+Explanation:
+In this example the spanish equivalent would use the form
 
 ```
 '¡No puede ejecutar!'
 ```
-whereas french typography requests 
+whereas french typography requests
 ```
 'Ne peut pas exécuter !'
 ```
@@ -258,7 +258,7 @@ This one should be easier to spot, if you consider that `Persistent` objects are
 
 ## Managing dictionaries
 
-This section concerns the programmatic management of the internationalisation files within Indico. 
+This section concerns the programmatic management of the internationalisation files within Indico.
 If you want to use new translations or test your developments, you should read this.
 
 Babel does all the dirty work of extracting internationalised strings for us, and to create the respective `messages.pot` file. Since it is [integrated with `setuptools`](http://babel.edgewall.org/wiki/Documentation/setup.html), nothing more than `setup.py` is needed.
@@ -267,7 +267,7 @@ Babel does all the dirty work of extracting internationalised strings for us, an
 
 #### Extracting messages
 
-Extracting messages is the first step in the translation process. This should be done after any modification that includes new text strings that are displayed in the user interface or changes existing ones. 
+Extracting messages is the first step in the translation process. This should be done after any modification that includes new text strings that are displayed in the user interface or changes existing ones.
 
 ```
 $ indico i18n extract_messages
@@ -328,7 +328,7 @@ That should be enough to update the source strings for all languages.
 
 ### For translators
 
-We have a [transifex project for Indico](https://www.transifex.net/projects/p/indico/). If you wish to take part in the translation effort, apply for the team corresponding to your language, or propose the creation of a new one if needed.
+We have a [transifex project for Indico](https://www.transifex.com/projects/p/indico/). If you wish to take part in the translation effort, apply for the team corresponding to your language, or propose the creation of a new one if needed.
 
 ## Resources
 
